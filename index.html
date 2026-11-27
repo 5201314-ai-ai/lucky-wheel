@@ -167,11 +167,9 @@
 
   <div class="controls">
     <button id="spinBtn">开始抽奖</button>
-    <button id="modeBtn" class="rigged">当前：内定模式（点击恢复随机）</button>
   </div>
 
   <div class="result" id="resultText"></div>
-  <div class="status-text" id="statusText">当前概率：内定 王思晴（100%）</div>
 
   <script>
     const names = ["王思晴", "梁雅斐", "雷诗婷", "徐倩妮"];
@@ -180,9 +178,7 @@
     const ctx = canvas.getContext("2d");
     const spinBtn = document.getElementById("spinBtn");
     const centerSpin = document.getElementById("centerSpin");
-    const modeBtn = document.getElementById("modeBtn");
     const resultText = document.getElementById("resultText");
-    const statusText = document.getElementById("statusText");
 
     let isRigged = true; // 默认内定王思晴
     let isSpinning = false;
@@ -225,24 +221,6 @@
       }
     }
 
-    function updateModeUI() {
-      if (isRigged) {
-        modeBtn.textContent = "当前：内定模式（点击恢复随机）";
-        modeBtn.classList.add("rigged");
-        statusText.textContent = "当前概率：内定 王思晴（100%）";
-      } else {
-        modeBtn.textContent = "当前：随机模式（点击开启内定）";
-        modeBtn.classList.remove("rigged");
-        statusText.textContent = "当前概率：四人随机均等（各 25%）";
-      }
-    }
-
-    modeBtn.addEventListener("click", () => {
-      if (isSpinning) return;
-      isRigged = !isRigged;
-      updateModeUI();
-    });
-
     function spin() {
       if (isSpinning) return;
       isSpinning = true;
@@ -281,7 +259,6 @@
     centerSpin.addEventListener("click", spin);
 
     drawWheel();
-    updateModeUI();
   </script>
 </body>
 </html>
