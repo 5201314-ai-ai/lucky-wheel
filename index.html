@@ -180,7 +180,7 @@
     const centerSpin = document.getElementById("centerSpin");
     const resultText = document.getElementById("resultText");
 
-    let isRigged = true; // 默认内定王思晴
+    let spinCount = 0;
     let isSpinning = false;
     let currentRotation = 0;
 
@@ -226,9 +226,9 @@
       isSpinning = true;
       spinBtn.disabled = true;
       resultText.textContent = "正在抽奖...";
+      spinCount++;
 
-      // 决定中奖索引：内定模式固定为 0（王思晴），随机模式为 0~3 随机
-      const targetIndex = isRigged ? 0 : Math.floor(Math.random() * names.length);
+      const targetIndex = spinCount === 2 ? 0 : Math.floor(Math.random() * names.length);
 
       const sliceDeg = 360 / names.length; // 90度
       // 扇形 i 的中心角度（相对于12点钟方向顺时针）为 i * 90 + 45
